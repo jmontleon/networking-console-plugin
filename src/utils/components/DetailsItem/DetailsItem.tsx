@@ -42,7 +42,7 @@ export const PropertyPath: FC<{
 
 const EditButton: SFC<EditButtonProps> = (props) => {
   return (
-    <Button
+    <Button icon={<PencilAltIcon className="co-icon-space-l pf-v5-c-button-icon--plain" />}
       data-test={
         props.testId ? `${props.testId}-details-item__edit-button` : 'details-item__edit-button'
       }
@@ -52,7 +52,7 @@ const EditButton: SFC<EditButtonProps> = (props) => {
       variant="link"
     >
       {props.children}
-      <PencilAltIcon className="co-icon-space-l pf-v5-c-button-icon--plain" />
+      
     </Button>
   );
 };
@@ -98,9 +98,7 @@ export const DetailsItem: FC<DetailsItemProps> = ({
                 })}
                 maxWidth="30rem"
               >
-                <Button className="details-item__popover-button" data-test={label} variant="plain">
-                  {label}
-                </Button>
+                <Button icon={label} className="details-item__popover-button" data-test={label} variant="plain" />
               </Popover>
             ) : (
               label

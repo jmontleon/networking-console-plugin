@@ -60,21 +60,19 @@ const NetworkPolicyPorts: FC<NetworkPolicyPortsProps> = (props) => {
                   placeholder="443"
                   value={port.port}
                 />
-                <Button
+                <Button icon={<MinusCircleIcon />}
                   aria-label={t('Remove port')}
                   className="co-create-networkpolicy__remove-port"
                   data-test="remove-port"
                   onClick={() => onRemove(idx)}
                   type="button"
                   variant="plain"
-                >
-                  <MinusCircleIcon />
-                </Button>
+                 />
               </div>
             );
           })}
           <div className="co-toolbar__group co-toolbar__group--left co-create-networkpolicy__add-port">
-            <Button
+            <Button icon={<PlusCircleIcon className="co-icon-space-r" />}
               className="pf-m-link--align-left"
               data-test="add-port"
               onClick={() => {
@@ -83,7 +81,7 @@ const NetworkPolicyPorts: FC<NetworkPolicyPortsProps> = (props) => {
               type="button"
               variant="link"
             >
-              <PlusCircleIcon className="co-icon-space-r" />
+              
               {t('Add port')}
             </Button>
           </div>

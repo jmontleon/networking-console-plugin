@@ -5,9 +5,8 @@ import { NetworkPolicyModel } from '@kubevirt-ui/kubevirt-api/console';
 import { ResourceYAMLEditor } from '@openshift-console/dynamic-plugin-sdk';
 import {
   PageSection,
-  PageSectionVariants,
-  Text,
-  TextVariants,
+  Content,
+  ContentVariants,
   Title,
 } from '@patternfly/react-core';
 import { EditorType } from '@utils/components/SyncedEditor/EditorToggle';
@@ -29,11 +28,11 @@ const NetworkPolicyForm: FC = () => {
 
   return (
     <>
-      <PageSection variant={PageSectionVariants.light}>
+      <PageSection hasBodyWrapper={false} >
         <Title headingLevel="h2">
           {isMultiCreateForm ? MultiNetworkPolicyModel.labelPlural : NetworkPolicyModel.labelPlural}
         </Title>
-        <Text component={TextVariants.p}>{helpText}</Text>
+        <Content component={ContentVariants.p}>{helpText}</Content>
       </PageSection>
       <SyncedEditor
         displayConversionError

@@ -10,7 +10,7 @@ import {
   Alert,
   AlertVariant,
   Label,
-  Text,
+  Content,
   TreeView,
   TreeViewDataItem,
 } from '@patternfly/react-core';
@@ -98,7 +98,7 @@ const NetworkPolicyPodsPreview: FC<NetworkPolicyPodsPreviewProps> = ({
         title={t("Can't preview pods")}
         variant={AlertVariant.danger}
       >
-        <Text component="p">{error.toString()}</Text>
+        <Content component="p">{error.toString()}</Content>
       </Alert>
     );
   }

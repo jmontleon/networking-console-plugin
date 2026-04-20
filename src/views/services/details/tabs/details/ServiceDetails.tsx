@@ -42,7 +42,7 @@ const ServiceDetails: FC<DetailsProps> = ({ obj: service }) => {
 
   if (!service)
     return (
-      <PageSection>
+      <PageSection hasBodyWrapper={false}>
         <Loading />
       </PageSection>
     );
@@ -88,7 +88,7 @@ const ServiceDetails: FC<DetailsProps> = ({ obj: service }) => {
               </DetailsItem>
               <DetailsItem label={t('Annotations')} obj={service} path="metadata.annotations">
                 {canUpdate ? (
-                  <Button
+                  <Button icon={<PencilAltIcon className="co-icon-space-l pf-v5-c-button-icon--plain" />}
                     data-test="edit-annotations"
                     isInline
                     onClick={annotationsModalLauncher}
@@ -98,7 +98,7 @@ const ServiceDetails: FC<DetailsProps> = ({ obj: service }) => {
                     {t('{{count}} annotation', {
                       count: _.size(metadata?.annotations),
                     })}
-                    <PencilAltIcon className="co-icon-space-l pf-v5-c-button-icon--plain" />
+                    
                   </Button>
                 ) : (
                   t('{{count}} annotation', {

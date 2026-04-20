@@ -65,16 +65,14 @@ const NetworkPolicyRuleConfigPanelRulePeer: FC<NetworkPolicyRuleConfigPanelRuleP
         header={
           <FormFieldGroupHeader
             actions={
-              <Button
+              <Button icon={<TrashIcon />}
                 aria-label={t('Remove peer')}
                 className="co-create-networkpolicy__remove-peer"
                 data-test="remove-peer"
                 onClick={() => removePeer(index)}
                 type="button"
                 variant="plain"
-              >
-                <TrashIcon />
-              </Button>
+               />
             }
             titleText={{
               id: `peer-header-${index}`,

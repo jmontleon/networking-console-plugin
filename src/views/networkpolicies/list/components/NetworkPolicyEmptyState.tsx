@@ -7,8 +7,7 @@ import {
   EmptyState,
   EmptyStateActions,
   EmptyStateFooter,
-  EmptyStateHeader,
-} from '@patternfly/react-core';
+  } from '@patternfly/react-core';
 import { DEFAULT_NAMESPACE } from '@utils/constants';
 import { SHARED_DEFAULT_PATH_NEW_RESOURCE_FORM } from '@utils/constants/ui';
 import { useLastNamespacePath } from '@utils/hooks/useLastNamespacePath';
@@ -29,11 +28,7 @@ const NetworkPolicyEmptyState: FC = () => {
   const navigate = useNavigate();
 
   return (
-    <EmptyState>
-      <EmptyStateHeader
-        headingLevel="h4"
-        titleText={t('No {{kind}} found', { kind: networkModel.kind })}
-      />
+    <EmptyState  headingLevel="h4"   titleText={t('No {{kind}} found', { kind: networkModel.kind })}>
       <EmptyStateFooter>
         <EmptyStateActions>
           <Button

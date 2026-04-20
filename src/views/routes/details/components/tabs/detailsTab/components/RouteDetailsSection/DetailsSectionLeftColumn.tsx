@@ -74,7 +74,7 @@ const DetailsSectionLeftColumn: FC<DetailsSectionLeftColumnProps> = ({ route }) 
         </DetailsItem>
         <DetailsItem label={t('Annotations')} obj={route} path="metadata.annotations">
           {canUpdate ? (
-            <Button
+            <Button icon={<PencilAltIcon className="co-icon-space-l pf-v5-c-button-icon--plain" />}
               data-test="edit-annotations"
               isInline
               onClick={annotationsModalLauncher}
@@ -82,7 +82,7 @@ const DetailsSectionLeftColumn: FC<DetailsSectionLeftColumnProps> = ({ route }) 
               variant="link"
             >
               {t('{{count}} annotation', { count: _.size(getAnnotations(route, {})) })}
-              <PencilAltIcon className="co-icon-space-l pf-v5-c-button-icon--plain" />
+              
             </Button>
           ) : (
             t('{{count}} annotation', { count: _.size(getAnnotations(route, {})) })

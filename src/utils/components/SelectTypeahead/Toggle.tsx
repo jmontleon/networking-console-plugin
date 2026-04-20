@@ -124,7 +124,7 @@ const Toggle: FC<ToggleProps> = ({
         />
         <TextInputGroupUtilities>
           {!isEmpty(selected) && (
-            <Button
+            <Button icon={<TimesIcon aria-hidden />}
               aria-label={t('Clear input value')}
               onClick={() => {
                 setInputValue('');
@@ -132,9 +132,7 @@ const Toggle: FC<ToggleProps> = ({
                 textInputRef?.current?.focus();
               }}
               variant={ButtonVariant.plain}
-            >
-              <TimesIcon aria-hidden />
-            </Button>
+             />
           )}
         </TextInputGroupUtilities>
       </TextInputGroup>

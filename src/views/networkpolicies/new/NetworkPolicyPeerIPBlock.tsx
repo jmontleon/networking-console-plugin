@@ -1,7 +1,7 @@
 import React, { ChangeEvent, FC } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 
-import { Button, ButtonVariant, Text } from '@patternfly/react-core';
+import { Button, ButtonVariant, Content } from '@patternfly/react-core';
 import { MinusCircleIcon } from '@patternfly/react-icons/dist/esm/icons/minus-circle-icon';
 import { PlusCircleIcon } from '@patternfly/react-icons/dist/esm/icons/plus-circle-icon';
 import { useClusterNetworkFeatures } from '@utils/hooks/useClusterNetworkFeatures';
@@ -53,11 +53,11 @@ const NetworkPolicyPeerIPBlock: FC<NetworkPolicyPeerIPBlockProps> = ({
           value={ipBlock.cidr}
         />
         <div className="help-block">
-          <Text component="p">
+          <Content component="p">
             {direction === 'ingress'
               ? t('If this field is empty, traffic will be allowed from all external sources.')
               : t('If this field is empty, traffic will be allowed to all external sources.')}
-          </Text>
+          </Content>
         </div>
       </div>
       {networkFeaturesLoaded && networkFeatures?.PolicyPeerIPBlockExceptions !== false && (
@@ -76,7 +76,7 @@ const NetworkPolicyPeerIPBlock: FC<NetworkPolicyPeerIPBlockProps> = ({
                 type="text"
                 value={exc.value}
               />
-              <Button
+              <Button icon={<MinusCircleIcon />}
                 aria-label={t('Remove exception')}
                 className="co-create-networkpolicy__remove-exception"
                 data-test="ipblock-remove-exception"
@@ -89,13 +89,11 @@ const NetworkPolicyPeerIPBlock: FC<NetworkPolicyPeerIPBlockProps> = ({
                 }}
                 type="button"
                 variant="plain"
-              >
-                <MinusCircleIcon />
-              </Button>
+               />
             </div>
           ))}
           <div className="co-toolbar__group co-toolbar__group--left">
-            <Button
+            <Button icon={<PlusCircleIcon className="co-icon-space-r" />}
               className="pf-m-link--align-left"
               data-test="ipblock-add-exception"
               onClick={() => {
@@ -108,7 +106,7 @@ const NetworkPolicyPeerIPBlock: FC<NetworkPolicyPeerIPBlockProps> = ({
               type="button"
               variant={ButtonVariant.link}
             >
-              <PlusCircleIcon className="co-icon-space-r" />
+              
               {t('Add exception')}
             </Button>
           </div>

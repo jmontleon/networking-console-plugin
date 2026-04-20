@@ -1,12 +1,14 @@
 import React, { cloneElement, FC } from 'react';
 
 import {
-  ChartLabel,
-  ChartLegend,
-  ChartLegendTooltipContentProps,
-  ChartLegendTooltipLabel,
-  getTheme,
+	ChartLegendTooltipContentProps
 } from '@patternfly/react-charts';
+import {
+	ChartLabel,
+	ChartLegend,
+	ChartLegendTooltipLabel,
+	getTheme
+} from '@patternfly/react-charts/victory';
 import { ChartLegendTooltipStyles } from '@patternfly/react-charts/dist/esm/components/ChartTheme/ChartStyles';
 import {
   getLegendTooltipDataProps,

@@ -4,16 +4,18 @@ import * as _ from 'lodash';
 import { Humanize } from '@openshift-console/dynamic-plugin-sdk';
 import { ByteDataTypes } from '@openshift-console/dynamic-plugin-sdk/lib/api/internal-types';
 import {
-  Chart,
-  ChartArea,
-  ChartAreaProps,
-  ChartAxis,
-  ChartGroup,
-  ChartThemeColor,
-  ChartVoronoiContainer,
-  createContainer,
-  getCustomTheme,
+	ChartAreaProps
 } from '@patternfly/react-charts';
+import {
+	Chart,
+	ChartArea,
+	ChartAxis,
+	ChartGroup,
+	ChartThemeColor,
+	ChartVoronoiContainer,
+	createContainer,
+	getCustomTheme
+} from '@patternfly/react-charts/victory';
 import ChartLegendTooltip from '@utils/components/Area/components/ChartLegendTooltip';
 import GraphEmpty from '@utils/components/Area/components/GraphEmpty';
 import PrometheusGraph from '@utils/components/Area/components/PrometheusGraph';
