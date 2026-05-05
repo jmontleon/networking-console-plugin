@@ -52,7 +52,7 @@ const EditButton: SFC<EditButtonProps> = (props) => {
       variant="link"
     >
       {props.children}
-      <PencilAltIcon className="co-icon-space-l pf-v5-c-button-icon--plain" />
+      <PencilAltIcon className="co-icon-space-l pf-v6-c-button-icon--plain" />
     </Button>
   );
 };

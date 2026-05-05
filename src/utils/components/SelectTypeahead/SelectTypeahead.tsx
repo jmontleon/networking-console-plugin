@@ -61,7 +61,7 @@ const SelectTypeahead: FC<SelectTypeaheadProps> = ({
       id={id}
       isOpen={isOpen}
       onOpenChange={() => setIsOpen(false)}
-      onSelect={(ev, selection) => onSelect(selection as string)}
+      onSelect={(_ev, selection: SelectOptionProps['value']) => onSelect(selection as string)}
       selected={selected}
       toggle={(toggleRef: Ref<MenuToggleElement>) => (
         <Toggle

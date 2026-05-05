@@ -4,10 +4,9 @@ import { useParams } from 'react-router-dom-v5-compat';
 import { NetworkPolicyModel } from '@kubevirt-ui/kubevirt-api/console';
 import { ResourceYAMLEditor } from '@openshift-console/dynamic-plugin-sdk';
 import {
+  Content,
+  ContentVariants,
   PageSection,
-  PageSectionVariants,
-  Text,
-  TextVariants,
   Title,
 } from '@patternfly/react-core';
 import { EditorType } from '@utils/components/SyncedEditor/EditorToggle';
@@ -29,11 +28,11 @@ const NetworkPolicyForm: FC = () => {
 
   return (
     <>
-      <PageSection variant={PageSectionVariants.light}>
+      <PageSection variant="secondary">
         <Title headingLevel="h2">
           {isMultiCreateForm ? MultiNetworkPolicyModel.labelPlural : NetworkPolicyModel.labelPlural}
         </Title>
-        <Text component={TextVariants.p}>{helpText}</Text>
+        <Content component={ContentVariants.p}>{helpText}</Content>
       </PageSection>
       <SyncedEditor
         displayConversionError

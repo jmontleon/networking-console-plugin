@@ -2,7 +2,7 @@ import React, { FC, useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
 import { ResourceIcon } from '@openshift-console/dynamic-plugin-sdk';
-import { FormGroup, SelectOption } from '@patternfly/react-core';
+import { FormGroup, SelectList, SelectOption } from '@patternfly/react-core';
 import Loading from '@utils/components/Loading/Loading';
 import SelectTypeahead from '@utils/components/SelectTypeahead/SelectTypeahead';
 import { useNetworkingTranslation } from '@utils/hooks/useNetworkingTranslation';
@@ -50,7 +50,7 @@ const SelectProject: FC = () => {
             selected={selectedProjectName}
             setSelected={(newSelection) => onChange(newSelection)}
           >
-            <>
+            <SelectList>
               {projects?.map((project) => {
                 const projectName = getName(project);
                 return (
@@ -65,7 +65,7 @@ const SelectProject: FC = () => {
                   </SelectOption>
                 );
               })}
-            </>
+            </SelectList>
           </SelectTypeahead>
         )}
         rules={{ required: true }}

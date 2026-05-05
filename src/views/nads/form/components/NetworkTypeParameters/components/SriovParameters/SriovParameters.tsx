@@ -45,7 +45,7 @@ const SriovParameters: FC = () => {
             <Dropdown
               id="resource-name"
               isOpen={isDropdownOpen}
-              onSelect={() => setIsDropdownOpen(false)}
+              onSelect={(_event?, _value?) => setIsDropdownOpen(false)}
               selected={value}
               toggle={(toggleRef: Ref<MenuToggleElement>) => (
                 <MenuToggle
@@ -85,7 +85,7 @@ const SriovParameters: FC = () => {
       </FormGroup>
       <FormGroup
         label={t('VLAN tag number')}
-        labelIcon={<PopoverHelpIcon bodyContent={t('Example: 100')} />}
+        labelHelp={<PopoverHelpIcon bodyContent={t('Example: 100')} />}
       >
         <TextInput {...register(`${NetworkTypeKeys.sriovNetworkType}.vlanTagNum`)} />
       </FormGroup>

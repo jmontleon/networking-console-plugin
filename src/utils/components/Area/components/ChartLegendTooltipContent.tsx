@@ -6,7 +6,7 @@ import {
   ChartLegendTooltipContentProps,
   ChartLegendTooltipLabel,
   getTheme,
-} from '@patternfly/react-charts';
+} from '@patternfly/react-charts/victory';
 import { ChartLegendTooltipStyles } from '@patternfly/react-charts/dist/esm/components/ChartTheme/ChartStyles';
 import {
   getLegendTooltipDataProps,

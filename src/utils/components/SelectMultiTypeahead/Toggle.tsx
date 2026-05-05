@@ -11,8 +11,8 @@ import React, {
 import {
   Button,
   ButtonVariant,
-  Chip,
-  ChipGroup,
+  Label,
+  LabelGroup,
   MenuToggle,
   MenuToggleElement,
   SelectOptionProps,
@@ -128,9 +128,9 @@ const Toggle: FC<ToggleProps> = ({
           role="combobox"
           value={inputValue}
         >
-          <ChipGroup aria-label={t('Current selections')}>
+          <LabelGroup aria-label={t('Current selections')}>
             {selected?.map((selection, index) => (
-              <Chip
+              <Label
                 key={index}
                 onClick={(ev) => {
                   ev.stopPropagation();
@@ -138,9 +138,9 @@ const Toggle: FC<ToggleProps> = ({
                 }}
               >
                 {selection}
-              </Chip>
+              </Label>
             ))}
-          </ChipGroup>
+          </LabelGroup>
         </TextInputGroupMain>
         <TextInputGroupUtilities>
           {!isEmpty(selected) && (

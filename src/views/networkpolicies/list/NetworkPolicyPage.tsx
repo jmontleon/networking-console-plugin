@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom-v5-compat';
 
 import { modelToGroupVersionKind, NetworkPolicyModel } from '@kubevirt-ui/kubevirt-api/console';
 import { ListPageCreateButton, ListPageHeader } from '@openshift-console/dynamic-plugin-sdk';
-import { Tab, Tabs, TabTitleText } from '@patternfly/react-core';
+import { Tab, TabProps, Tabs, TabTitleText } from '@patternfly/react-core';
 import { ALL_NAMESPACES, DEFAULT_NAMESPACE } from '@utils/constants';
 import { SHARED_DEFAULT_PATH_NEW_RESOURCE_FORM } from '@utils/constants/ui';
 import { useNetworkingTranslation } from '@utils/hooks/useNetworkingTranslation';
@@ -61,7 +61,7 @@ const NetworkPolicyPage: FC<NetworkPolicyPageNavProps> = ({ namespace }) => {
       </ListPageHeader>
       <Tabs
         activeKey={locationTabKey}
-        onSelect={(_, tabIndex: number | string) => {
+        onSelect={(_, tabIndex: TabProps['eventKey']) => {
           navigate(getNetworkPolicyURLTab(tabIndex, namespace || ALL_NAMESPACES));
         }}
         unmountOnExit

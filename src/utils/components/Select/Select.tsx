@@ -16,7 +16,7 @@ const Select: FC<SelectProps> = ({ children, id, selected, toggleContent }) => {
       id={id}
       isOpen={isDropdownOpen}
       onOpenChange={setIsDropdownOpen}
-      onSelect={() => setIsDropdownOpen(false)}
+      onSelect={(_event, _value) => setIsDropdownOpen(false)}
       selected={selected}
       toggle={(toggleRef: Ref<MenuToggleElement>) => (
         <MenuToggle

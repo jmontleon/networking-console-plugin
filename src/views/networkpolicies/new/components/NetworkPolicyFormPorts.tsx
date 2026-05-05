@@ -40,11 +40,11 @@ const NetworkPolicyPorts: FC<NetworkPolicyPortsProps> = (props) => {
           {ports.map((port, idx) => {
             const key = `${port}-${idx}`;
             return (
-              <div className="pf-v5-c-input-group" key={key}>
+              <div className="pf-v6-c-input-group" key={key}>
                 <PortsDropdown index={idx} onSingleChange={onSingleChange} port={port} />
                 <input
                   aria-describedby="ports-help"
-                  className="pf-v5-c-form-control"
+                  className="pf-v6-c-form-control"
                   data-test="port-input"
                   id={`${key}-port`}
                   name={`${key}-port`}
