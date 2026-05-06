@@ -4,9 +4,9 @@ import { Controller, useFormContext } from 'react-hook-form';
 import {
   Alert,
   AlertVariant,
+  Content,
   DropdownItem,
   FormGroup,
-  Content,
   TextInput,
 } from '@patternfly/react-core';
 import FormGroupHelperText from '@utils/components/FormGroupHelperText/FormGroupHelperText';

@@ -30,7 +30,12 @@ const ListErrorState: FC<ListErrorStateProps> = ({ error, title }) => {
     return (
       <>
         {title && <ListPageHeader title={title} />}
-        <EmptyState className="list-error-state-root" headingLevel="h4" icon={<img src={restrictedSignImg} />} titleText={t('Restricted Access')}>
+        <EmptyState
+          className="list-error-state-root"
+          headingLevel="h4"
+          icon={() => <img src={restrictedSignImg} />}
+          titleText={t('Restricted Access')}
+        >
           <EmptyStateBody>
             {t("You don't have access to this section due to cluster policy.")}
             {!isEmpty(error?.message) && (

@@ -36,7 +36,7 @@ const NetworkAttachmentDefinitionTypeSelect: FC = () => {
             id="network-type"
             isOpen={isDropdownOpen}
             onOpenChange={setIsDropdownOpen}
-            onSelect={(_event, _value) => setIsDropdownOpen(false)}
+            onSelect={() => setIsDropdownOpen(false)}
             selected={value}
             toggle={(toggleRef: Ref<MenuToggleElement>) => (
               <MenuToggle

@@ -2,12 +2,7 @@ import React, { FC } from 'react';
 
 import { RouteModel } from '@kubevirt-ui/kubevirt-api/console';
 import { ResourceYAMLEditor, useActiveNamespace } from '@openshift-console/dynamic-plugin-sdk';
-import {
-  Content,
-  ContentVariants,
-  PageSection,
-  Title,
-} from '@patternfly/react-core';
+import { Content, ContentVariants, PageSection, Title } from '@patternfly/react-core';
 import { EditorType } from '@utils/components/SyncedEditor/EditorToggle';
 import { SyncedEditor } from '@utils/components/SyncedEditor/SyncedEditor';
 import { safeYAMLToJS } from '@utils/components/SyncedEditor/yaml';

@@ -9,8 +9,8 @@ import { ResourceIcon } from '@openshift-console/dynamic-plugin-sdk';
 import {
   Alert,
   AlertVariant,
-  Label,
   Content,
+  Label,
   TreeView,
   TreeViewDataItem,
 } from '@patternfly/react-core';

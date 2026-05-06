@@ -129,7 +129,7 @@ export type ProcessFrameResult = {
 
 export function evaluateProp<TValue>(
   prop: ValueOrAccessor<TValue, CallbackArgs>,
-  props: CallbackArgs,
+  props: any,
 ): TValue {
   return isFunction(prop) ? prop(props) : prop;
 }

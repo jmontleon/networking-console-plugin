@@ -2,11 +2,11 @@ import React, { FC } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
 import {
+  Content,
+  ContentVariants,
   DropdownItem,
   FileUpload,
   FormGroup,
-  Content,
-  ContentVariants,
   Title,
 } from '@patternfly/react-core';
 import Select from '@utils/components/Select/Select';
