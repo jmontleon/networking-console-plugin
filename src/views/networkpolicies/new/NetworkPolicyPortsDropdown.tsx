@@ -1,6 +1,12 @@
 import React, { FC, Ref, useState } from 'react';
 
-import { Dropdown, DropdownItem, DropdownList, MenuToggle, MenuToggleElement } from '@patternfly/react-core';
+import {
+  Dropdown,
+  DropdownItem,
+  DropdownList,
+  MenuToggle,
+  MenuToggleElement,
+} from '@patternfly/react-core';
 import { NetworkPolicyPort } from '@utils/models';
 
 type NetworkPolicyPortsDropdownProps = {

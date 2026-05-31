@@ -41,7 +41,12 @@ export const ExternalLinkWithCopy: FC<ExternalLinkWithCopyProps> = ({
         </span>
       </a>
       <span className="co-icon-nowrap">
-        <Tooltip appendTo="inline" content={tooltipContent} exitDelay={1250} trigger="click mouseenter focus">
+        <Tooltip
+          appendTo="inline"
+          content={tooltipContent}
+          exitDelay={1250}
+          trigger="click mouseenter focus"
+        >
           <CTC onCopy={() => setCopied(true)} text={link}>
             <span
               className="co-external-link-with-copy__icon co-external-link-with-copy__copyicon"

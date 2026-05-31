@@ -119,7 +119,7 @@ const Layer2Parameters: FC = () => {
             <Dropdown
               id="role-dropdown"
               isOpen={isDropdownOpen}
-              onSelect={(_event, _value) => setIsDropdownOpen(false)}
+              onSelect={() => setIsDropdownOpen(false)}
               popperProps={{ appendTo: 'inline' }}
               selected={value}
               toggle={(toggleRef: Ref<MenuToggleElement>) => (

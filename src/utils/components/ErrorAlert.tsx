@@ -20,12 +20,12 @@ const ErrorAlert: FC<ErrorAlertProps> = ({ error }) => {
         <StackItem component={error?.message} />
         {error?.href && (
           <StackItem
-              component={
-                <Link rel="noreferrer" target="_blank" to={error.href}>
-                  {error.href}
-                </Link>
-              }
-            />
+            component={
+              <Link rel="noreferrer" target="_blank" to={error.href}>
+                {error.href}
+              </Link>
+            }
+          />
         )}
       </Stack>
     </Alert>

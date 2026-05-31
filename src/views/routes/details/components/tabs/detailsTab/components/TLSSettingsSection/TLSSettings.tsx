@@ -47,7 +47,13 @@ const TLSSettings: FC<TLSSettingsProps> = ({ route }) => {
           {tls?.key && (
             <Button
               className="pf-m-link--align-left"
-              icon={showKey ? <EyeSlashIcon className="co-icon-space-r" /> : <EyeIcon className="co-icon-space-r" />}
+              icon={
+                showKey ? (
+                  <EyeSlashIcon className="co-icon-space-r" />
+                ) : (
+                  <EyeIcon className="co-icon-space-r" />
+                )
+              }
               onClick={() => setShowKey(!showKey)}
               variant={ButtonVariant.link}
             >

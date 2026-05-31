@@ -27,11 +27,11 @@ const NetworkPolicyAddPeerDropdown: FC<NetworkPolicyAddPeerDropdownProps> = (pro
       <Dropdown
         data-test="add-peer"
         isOpen={isDropdownOpen}
-        popperProps={{ appendTo: 'inline' as unknown as HTMLElement }}
         onSelect={(_event, networkType: NetworkPolicyPeerType) => {
           onSelect(networkType);
           setIsDropdownOpen(false);
         }}
+        popperProps={{ appendTo: 'inline' as unknown as HTMLElement }}
         toggle={(toggleRef: Ref<MenuToggleElement>) => (
           <MenuToggle
             id="toggle-basic"

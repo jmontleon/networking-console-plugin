@@ -79,53 +79,53 @@ const NetworkAttachmentDefinitionForm: FC<NetworkAttachmentDefinitionFormProps> 
 
   return (
     <Grid span={6}>
-        <FormProvider {...methods}>
-          <Form onSubmit={handleSubmit(onSubmit)}>
-            <FormGroup
-              fieldId="name"
-              isRequired
-              label={t('Name')}
-              labelHelp={
-                <PopoverHelpIcon
-                  bodyContent={t(
-                    'Networks are not project-bound. Using the same name creates a shared NAD.',
-                  )}
-                />
-              }
+      <FormProvider {...methods}>
+        <Form onSubmit={handleSubmit(onSubmit)}>
+          <FormGroup
+            fieldId="name"
+            isRequired
+            label={t('Name')}
+            labelHelp={
+              <PopoverHelpIcon
+                bodyContent={t(
+                  'Networks are not project-bound. Using the same name creates a shared NAD.',
+                )}
+              />
+            }
+          >
+            <TextInput {...register('name', { required: true })} />
+          </FormGroup>
+          <FormGroup fieldId="description" label={t('Description')}>
+            <TextInput {...register('description')} />
+          </FormGroup>
+          <NetworkAttachmentDefinitionTypeSelect />
+          <NetworkTypeParameters />
+          {!isEmpty(apiError) && (
+            <Alert isInline title={t('Error')} variant={AlertVariant.danger}>
+              {apiError?.message}
+            </Alert>
+          )}
+          <ActionGroup>
+            <Button
+              id="save-changes"
+              isDisabled={!isValid || isSubmitting}
+              isLoading={isSubmitting}
+              type="submit"
+              variant={ButtonVariant.primary}
             >
-              <TextInput {...register('name', { required: true })} />
-            </FormGroup>
-            <FormGroup fieldId="description" label={t('Description')}>
-              <TextInput {...register('description')} />
-            </FormGroup>
-            <NetworkAttachmentDefinitionTypeSelect />
-            <NetworkTypeParameters />
-            {!isEmpty(apiError) && (
-              <Alert isInline title={t('Error')} variant={AlertVariant.danger}>
-                {apiError?.message}
-              </Alert>
-            )}
-            <ActionGroup>
-              <Button
-                id="save-changes"
-                isDisabled={!isValid || isSubmitting}
-                isLoading={isSubmitting}
-                type="submit"
-                variant={ButtonVariant.primary}
-              >
-                {t('Create')}
-              </Button>
-              <Button
-                id="cancel"
-                onClick={() => navigate(-1)}
-                type="reset"
-                variant={ButtonVariant.secondary}
-              >
-                {t('Cancel')}
-              </Button>
-            </ActionGroup>
-          </Form>
-        </FormProvider>
+              {t('Create')}
+            </Button>
+            <Button
+              id="cancel"
+              onClick={() => navigate(-1)}
+              type="reset"
+              variant={ButtonVariant.secondary}
+            >
+              {t('Cancel')}
+            </Button>
+          </ActionGroup>
+        </Form>
+      </FormProvider>
     </Grid>
   );
 };

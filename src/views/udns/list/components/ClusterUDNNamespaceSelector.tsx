@@ -46,7 +46,10 @@ const ClusterUDNNamespaceSelector: FC = () => {
       >
         <List isPlain>
           {matchingProjects.map((project) => (
-            <ListItem key={getName(project)} icon={<ResourceIcon groupVersionKind={ProjectGroupVersionKind} />}>
+            <ListItem
+              icon={<ResourceIcon groupVersionKind={ProjectGroupVersionKind} />}
+              key={getName(project)}
+            >
               {getName(project)}
             </ListItem>
           ))}
