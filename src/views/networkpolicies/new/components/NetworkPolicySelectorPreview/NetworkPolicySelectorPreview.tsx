@@ -30,6 +30,7 @@ const NetworkPolicySelectorPreview: FC<NetworkPolicySelectorPreviewProps> = ({
 
   return (
     <Popover
+      appendTo="inline"
       aria-label="pods-list"
       bodyContent={
         namespaceSelector ? (

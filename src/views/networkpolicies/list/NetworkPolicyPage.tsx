@@ -7,7 +7,7 @@ import {
   ListPageHeader,
   useActiveNamespace,
 } from '@openshift-console/dynamic-plugin-sdk';
-import { Tab, Tabs, TabTitleText } from '@patternfly/react-core';
+import { Tab, Tabs, TabProps, TabTitleText } from '@patternfly/react-core';
 import { ALL_NAMESPACES, ALL_NAMESPACES_KEY, DEFAULT_NAMESPACE } from '@utils/constants';
 import { SHARED_DEFAULT_PATH_NEW_RESOURCE_FORM } from '@utils/constants/ui';
 import { useNetworkingTranslation } from '@utils/hooks/useNetworkingTranslation';
@@ -62,7 +62,7 @@ const NetworkPolicyPage: FC = () => {
       </ListPageHeader>
       <Tabs
         activeKey={locationTabKey}
-        onSelect={(_, tabIndex: number | string) => {
+        onSelect={(_, tabIndex: TabProps['eventKey']) => {
           navigate(getNetworkPolicyURLTab(tabIndex, namespace || ALL_NAMESPACES));
         }}
         unmountOnExit

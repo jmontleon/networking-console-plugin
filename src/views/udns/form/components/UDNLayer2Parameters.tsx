@@ -33,6 +33,7 @@ const Layer2Parameters: FC = () => {
       <FormGroup
         label={
           <Popover
+            appendTo="inline"
             bodyContent={
               <Flex direction={{ default: 'column' }}>
                 <FlexItem>
@@ -71,6 +72,7 @@ const Layer2Parameters: FC = () => {
       <FormGroup
         label={
           <Popover
+            appendTo="inline"
             bodyContent={t(
               'MTU is optional, if not provided, the globally configured value in OVN-Kubernetes (defaults to 1400) is used for the network.',
             )}
@@ -90,6 +92,7 @@ const Layer2Parameters: FC = () => {
       <FormGroup
         label={
           <Popover
+            appendTo="inline"
             bodyContent={
               <ul className="pf-v6-c-list" role="list">
                 <li>
@@ -116,7 +119,8 @@ const Layer2Parameters: FC = () => {
             <Dropdown
               id="role-dropdown"
               isOpen={isDropdownOpen}
-              onSelect={() => setIsDropdownOpen(false)}
+              onSelect={(_event, _value) => setIsDropdownOpen(false)}
+              popperProps={{ appendTo: 'inline' }}
               selected={value}
               toggle={(toggleRef: Ref<MenuToggleElement>) => (
                 <MenuToggle
@@ -163,6 +167,7 @@ const Layer2Parameters: FC = () => {
             subnets={value || []}
             title={
               <Popover
+                appendTo="inline"
                 bodyContent={
                   <Flex direction={{ default: 'column' }}>
                     <FlexItem>
@@ -200,6 +205,7 @@ const Layer2Parameters: FC = () => {
             subnets={value || []}
             title={
               <Popover
+                appendTo="inline"
                 bodyContent={
                   <Flex direction={{ default: 'column' }}>
                     <FlexItem>

@@ -73,6 +73,7 @@ const SelectTypeahead: FC<SelectTypeaheadProps> = ({
         resetInputToSelectedOption();
       }}
       onSelect={(ev, selection) => onSelect(selection as string)}
+      popperProps={{ appendTo: 'inline' }}
       selected={selected}
       toggle={(toggleRef: Ref<MenuToggleElement>) => (
         <Toggle
@@ -110,11 +111,13 @@ const SelectTypeahead: FC<SelectTypeaheadProps> = ({
         ))}
       </SelectList>
       {!isEmpty(inputValue) && canCreate && (
-        <SelectOption selected={inputValue === selected} value={inputValue}>
-          {newOptionComponent
-            ? newOptionComponent(inputValue)
-            : t(`Use "{{inputValue}}"`, { inputValue })}
-        </SelectOption>
+        <SelectList>
+          <SelectOption selected={inputValue === selected} value={inputValue}>
+            {newOptionComponent
+              ? newOptionComponent(inputValue)
+              : t(`Use "{{inputValue}}"`, { inputValue })}
+          </SelectOption>
+        </SelectList>
       )}
     </Select>
   );

@@ -6,6 +6,7 @@ import {
   Form,
   FormAlert,
   Tab,
+  TabProps,
   Tabs,
   TabTitleText,
 } from '@patternfly/react-core';
@@ -32,7 +33,7 @@ const CreateProjectModalForm: FC<CreateProjectModalFormProps> = ({ errorMessage,
           className="create-project-modal__tabs"
           isBox
           isVertical
-          onSelect={(_, newTab) => setSelectedTab(newTab as number)}
+          onSelect={(_, newTab: TabProps['eventKey']) => setSelectedTab(newTab as number)}
           role="region"
         >
           <Tab

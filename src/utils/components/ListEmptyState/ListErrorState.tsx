@@ -54,7 +54,7 @@ const ListErrorState: FC<ListErrorStateProps> = ({ error, title }) => {
   return (
     <>
       {title && <ListPageHeader title={title} />}
-      <EmptyState className="list-error-state-root">
+      <EmptyState className="list-error-state-root" titleText={t('Error')}>
         <EmptyStateBody>
           <span className="error-text-body">{error?.message}</span>
         </EmptyStateBody>

@@ -32,9 +32,7 @@ const PodStatusPopover: FC<PodStatusPopoverProps> = ({
 }) => {
   return (
     <Popover bodyContent={bodyContent} footerContent={footerContent} headerContent={headerContent}>
-      <Button data-test="popover-status-button" isInline variant={ButtonVariant.link}>
-        <Status status={status} />
-      </Button>
+      <Button data-test="popover-status-button" icon={<Status status={status} />} isInline variant={ButtonVariant.link} />
     </Popover>
   );
 };

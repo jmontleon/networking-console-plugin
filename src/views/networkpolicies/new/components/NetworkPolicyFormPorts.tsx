@@ -50,32 +50,36 @@ const NetworkPolicyPorts: FC<NetworkPolicyPortsProps> = (props) => {
                 <InputGroupItem isFill>
                   <PortsDropdown index={idx} onSingleChange={onSingleChange} port={port} />
                 </InputGroupItem>
-                <TextInput
-                  aria-describedby="ports-help"
-                  className="pf-v6-c-form-control"
-                  data-test="port-input"
-                  id={`${key}-port`}
-                  name={`${key}-port`}
-                  onChange={(event) =>
-                    onSingleChange(
-                      {
-                        ...port,
-                        port: convertPort(event.currentTarget.value),
-                      },
-                      idx,
-                    )
-                  }
-                  placeholder="443"
-                  value={port.port}
-                />
-                <Button
-                  aria-label={t('Remove port')}
-                  className="co-create-networkpolicy__remove-port"
-                  data-test="remove-port"
-                  icon={<MinusCircleIcon />}
-                  onClick={() => onRemove(idx)}
-                  variant={ButtonVariant.plain}
-                />
+                <InputGroupItem isFill>
+                  <TextInput
+                    aria-describedby="ports-help"
+                    className="pf-v6-c-form-control"
+                    data-test="port-input"
+                    id={`${key}-port`}
+                    name={`${key}-port`}
+                    onChange={(event) =>
+                      onSingleChange(
+                        {
+                          ...port,
+                          port: convertPort(event.currentTarget.value),
+                        },
+                        idx,
+                      )
+                    }
+                    placeholder="443"
+                    value={port.port}
+                  />
+                </InputGroupItem>
+                <InputGroupItem>
+                  <Button
+                    aria-label={t('Remove port')}
+                    className="co-create-networkpolicy__remove-port"
+                    data-test="remove-port"
+                    icon={<MinusCircleIcon />}
+                    onClick={() => onRemove(idx)}
+                    variant={ButtonVariant.plain}
+                  />
+                </InputGroupItem>
               </InputGroup>
             );
           })}

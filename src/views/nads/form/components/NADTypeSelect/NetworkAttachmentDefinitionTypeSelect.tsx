@@ -41,6 +41,7 @@ const NetworkAttachmentDefinitionTypeSelect: FC = () => {
             isOpen={isDropdownOpen}
             onOpenChange={setIsDropdownOpen}
             onSelect={() => setIsDropdownOpen(false)}
+            popperProps={{ appendTo: 'inline' }}
             selected={value}
             toggle={(toggleRef: Ref<MenuToggleElement>) => (
               <MenuToggle

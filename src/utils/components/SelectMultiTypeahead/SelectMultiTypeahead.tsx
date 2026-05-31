@@ -53,6 +53,7 @@ const SelectMultiTypeahead: FC<SelectMultiTypeaheadProps> = ({
       isScrollable
       onOpenChange={() => setIsOpen(false)}
       onSelect={(ev, selection) => onSelect(selection as string)}
+      popperProps={{ appendTo: 'inline' }}
       selected={selected}
       toggle={(toggleRef: Ref<MenuToggleElement>) => (
         <Toggle

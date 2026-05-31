@@ -1,7 +1,7 @@
 const pfDependentAxisTickLabels = {
   fill: 'var(--pf-t--chart--global--fill--color--500)',
-  fontFamily: 'var(--pf-v5-chart-global--FontFamily)',
-  letterSpacing: 'var(--pf-v5-chart-global--letter-spacing)',
+  fontFamily: 'var(--pf-v6-chart-global--FontFamily)',
+  letterSpacing: 'var(--pf-v6-chart-global--letter-spacing)',
   padding: 5,
 };
 

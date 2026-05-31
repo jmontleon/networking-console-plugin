@@ -35,6 +35,7 @@ const Layer3Parameters: FC = () => {
             bodyContent={t(
               'MTU is optional, if not provided, the globally configured value in OVN-Kubernetes (defaults to 1400) is used for the network.',
             )}
+            popperProps={{ appendTo: 'inline' }}
           >
             <label className="pf-v6-c-form__label">{t('MTU')}</label>
           </Popover>
@@ -65,6 +66,7 @@ const Layer3Parameters: FC = () => {
                 </li>
               </ul>
             }
+            popperProps={{ appendTo: 'inline' }}
           >
             <label className="pf-v6-c-form__label">{t('Role')}</label>
           </Popover>
@@ -78,6 +80,7 @@ const Layer3Parameters: FC = () => {
               id="role-dropdown"
               isOpen={isDropdownOpen}
               onSelect={() => setIsDropdownOpen(false)}
+              popperProps={{ appendTo: 'inline' }}
               selected={value}
               toggle={(toggleRef: Ref<MenuToggleElement>) => (
                 <MenuToggle
@@ -136,6 +139,7 @@ const Layer3Parameters: FC = () => {
                     </FlexItem>
                   </Flex>
                 }
+                popperProps={{ appendTo: 'inline' }}
               >
                 <label className="pf-v6-c-form__label">{t('Subnets')}</label>
               </Popover>
@@ -174,6 +178,7 @@ const Layer3Parameters: FC = () => {
                     </FlexItem>
                   </Flex>
                 }
+                popperProps={{ appendTo: 'inline' }}
               >
                 <label className="pf-v6-c-form__label">{t('JoinSubnets')}</label>
               </Popover>

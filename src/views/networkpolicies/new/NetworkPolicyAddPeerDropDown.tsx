@@ -27,6 +27,7 @@ const NetworkPolicyAddPeerDropdown: FC<NetworkPolicyAddPeerDropdownProps> = (pro
       <Dropdown
         data-test="add-peer"
         isOpen={isDropdownOpen}
+        popperProps={{ appendTo: 'inline' as unknown as HTMLElement }}
         onSelect={(_event, networkType: NetworkPolicyPeerType) => {
           onSelect(networkType);
           setIsDropdownOpen(false);

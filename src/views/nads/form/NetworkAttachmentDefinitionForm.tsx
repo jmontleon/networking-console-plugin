@@ -13,7 +13,6 @@ import {
   Form,
   FormGroup,
   Grid,
-  PageSection,
   TextInput,
 } from '@patternfly/react-core';
 import PopoverHelpIcon from '@utils/components/PopoverHelpIcon/PopoverHelpIcon';
@@ -80,7 +79,6 @@ const NetworkAttachmentDefinitionForm: FC<NetworkAttachmentDefinitionFormProps> 
 
   return (
     <Grid span={6}>
-      <PageSection>
         <FormProvider {...methods}>
           <Form onSubmit={handleSubmit(onSubmit)}>
             <FormGroup
@@ -128,7 +126,6 @@ const NetworkAttachmentDefinitionForm: FC<NetworkAttachmentDefinitionFormProps> 
             </ActionGroup>
           </Form>
         </FormProvider>
-      </PageSection>
     </Grid>
   );
 };

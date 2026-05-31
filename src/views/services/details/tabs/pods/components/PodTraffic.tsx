@@ -41,6 +41,7 @@ export const PodTraffic: FC<PodTrafficProp> = ({ namespace, podName, tooltipFlag
       !loadError && (
         <div data-test="pod-traffic-status">
           <Tooltip
+            appendTo="inline"
             content={receivingTraffic ? t('Receiving Traffic') : t('Not Receiving Traffic')}
             position="top"
           >

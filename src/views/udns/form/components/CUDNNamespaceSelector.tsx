@@ -31,6 +31,7 @@ const ClusterUserDefinedNetworkNamespaceSelector: FC = () => {
             fieldId="basic-settings-matchExpressions"
             label={
               <Popover
+                appendTo="inline"
                 bodyContent={
                   <ul className="pf-v6-c-list" role="list">
                     <li>{t('key is the label key that the selector applies')}</li>

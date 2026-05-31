@@ -51,7 +51,7 @@ const ActionsDropdown: FC<ActionsDropdownProps> = ({
       data-test-id={id}
       isOpen={isOpen}
       onOpenChange={(open: boolean) => setIsOpen(open)}
-      popperProps={{ enableFlip: true, position: 'right' }}
+      popperProps={{ appendTo: 'inline', placement: 'bottom-end' }}
       toggle={Toggle}
     >
       <DropdownList>

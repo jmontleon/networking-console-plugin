@@ -30,6 +30,7 @@ const UserDefinedNetworkTopologySelect: FC = () => {
           isRequired
           label={
             <Popover
+              appendTo="inline"
               bodyContent={
                 <ul className="pf-v6-c-list" role="list">
                   <li>
@@ -50,6 +51,7 @@ const UserDefinedNetworkTopologySelect: FC = () => {
             isOpen={isDropdownOpen}
             onOpenChange={setIsDropdownOpen}
             onSelect={() => setIsDropdownOpen(false)}
+            popperProps={{ appendTo: 'inline' }}
             selected={value}
             toggle={(toggleRef: Ref<MenuToggleElement>) => (
               <MenuToggle
