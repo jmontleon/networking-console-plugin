@@ -1,7 +1,7 @@
 import React, { FC, useMemo } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom-v5-compat';
 
-import { Tab, Tabs, TabTitleText } from '@patternfly/react-core';
+import { Tab, TabProps, Tabs, TabTitleText } from '@patternfly/react-core';
 import { ALL_NAMESPACES } from '@utils/constants';
 import { useNetworkingTranslation } from '@utils/hooks/useNetworkingTranslation';
 
@@ -31,7 +31,7 @@ const NetworkPolicyDetailsPage: FC<NetworkPolicyPageNavProps> = ({ namespace }) 
   return (
     <Tabs
       activeKey={locationTabKey}
-      onSelect={(_, tabIndex: number | string) => {
+      onSelect={(_, tabIndex: TabProps['eventKey']) => {
         navigate(getNetworkPolicyURLTab(tabIndex, namespace || ALL_NAMESPACES));
       }}
     >

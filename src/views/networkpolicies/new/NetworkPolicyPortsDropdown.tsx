@@ -1,6 +1,6 @@
 import React, { FC, Ref, useState } from 'react';
 
-import { Dropdown, DropdownItem, MenuToggle, MenuToggleElement } from '@patternfly/react-core';
+import { Dropdown, DropdownItem, DropdownList, MenuToggle, MenuToggleElement } from '@patternfly/react-core';
 import { NetworkPolicyPort } from '@utils/models';
 
 type NetworkPolicyPortsDropdownProps = {
@@ -36,9 +36,11 @@ const NetworkPolicyPortsDropdown: FC<NetworkPolicyPortsDropdownProps> = ({
         </MenuToggle>
       )}
     >
-      <DropdownItem value="TCP">TCP</DropdownItem>
-      <DropdownItem value="UDP">UDP</DropdownItem>
-      <DropdownItem value="SCTP">SCTP</DropdownItem>
+      <DropdownList>
+        <DropdownItem value="TCP">TCP</DropdownItem>
+        <DropdownItem value="UDP">UDP</DropdownItem>
+        <DropdownItem value="SCTP">SCTP</DropdownItem>
+      </DropdownList>
     </Dropdown>
   );
 };

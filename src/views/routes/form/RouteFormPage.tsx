@@ -3,10 +3,9 @@ import React, { FC } from 'react';
 import { RouteModel } from '@kubevirt-ui/kubevirt-api/console';
 import { ResourceYAMLEditor, useActiveNamespace } from '@openshift-console/dynamic-plugin-sdk';
 import {
+  Content,
+  ContentVariants,
   PageSection,
-  PageSectionVariants,
-  Text,
-  TextVariants,
   Title,
 } from '@patternfly/react-core';
 import { EditorType } from '@utils/components/SyncedEditor/EditorToggle';
@@ -29,11 +28,11 @@ const RouteFormPage: FC = () => {
 
   return (
     <>
-      <PageSection variant={PageSectionVariants.light}>
+      <PageSection variant="default">
         <Title headingLevel="h2">{t('Create {{label}}', { label: RouteModel.label })}</Title>
-        <Text component={TextVariants.p}>
+        <Content component={ContentVariants.p}>
           {t('Routing is a way to make your application publicly visible')}
-        </Text>
+        </Content>
       </PageSection>
 
       <SyncedEditor

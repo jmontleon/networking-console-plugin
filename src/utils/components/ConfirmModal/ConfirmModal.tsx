@@ -6,6 +6,9 @@ import {
   Button,
   ButtonVariant,
   Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
   ModalVariant,
 } from '@patternfly/react-core';
 import { useNetworkingTranslation } from '@utils/hooks/useNetworkingTranslation';
@@ -32,7 +35,15 @@ const ConfirmModal: FC<ConfirmModalProps> = ({
   return (
     <Modal
       className="ocs-modal networking-modal"
-      footer={
+      id="confirm-modal"
+      isOpen
+      onClose={closeModal}
+      position={'top'}
+      variant={ModalVariant.small}
+    >
+      <ModalHeader title={title} titleIconVariant="warning" />
+      <ModalBody>{message}</ModalBody>
+      <ModalFooter>
         <ActionList className="tabmodal-footer">
           <ActionListItem>
             <Button onClick={executeFn} variant={ButtonVariant.primary}>
@@ -45,16 +56,7 @@ const ConfirmModal: FC<ConfirmModalProps> = ({
             </Button>
           </ActionListItem>
         </ActionList>
-      }
-      id="confirm-modal"
-      isOpen
-      onClose={closeModal}
-      position={'top'}
-      title={title}
-      titleIconVariant="warning"
-      variant={ModalVariant.small}
-    >
-      {message}
+      </ModalFooter>
     </Modal>
   );
 };

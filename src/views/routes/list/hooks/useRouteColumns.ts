@@ -6,7 +6,7 @@ import { useNetworkingTranslation } from '@utils/hooks/useNetworkingTranslation'
 import { RouteKind } from '@utils/types';
 
 export const tableColumnClasses = [
-  'pf-v5-u-w-25-on-xl',
+  'pf-v6-u-w-25-on-xl',
   'pf-m-hidden pf-m-visible-on-md',
   'pf-m-hidden pf-m-visible-on-lg',
   'pf-m-hidden pf-m-visible-on-xl',

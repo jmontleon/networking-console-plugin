@@ -5,7 +5,7 @@ import { HelpIcon } from '@patternfly/react-icons';
 
 const PopoverHelpIcon: FC<PopoverProps> = ({ position = PopoverPosition.right, ...rest }) => {
   return (
-    <Popover aria-label="Help" position={position} {...rest}>
+    <Popover aria-label="Help" position={position} appendTo="inline" {...rest}>
       <HelpIcon />
     </Popover>
   );

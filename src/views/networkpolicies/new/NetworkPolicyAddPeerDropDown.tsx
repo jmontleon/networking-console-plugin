@@ -27,8 +27,8 @@ const NetworkPolicyAddPeerDropdown: FC<NetworkPolicyAddPeerDropdownProps> = (pro
       <Dropdown
         data-test="add-peer"
         isOpen={isDropdownOpen}
-        onSelect={(_event, networkType: NetworkPolicyPeerType) => {
-          onSelect(networkType);
+        onSelect={(_event, networkType) => {
+          onSelect(networkType as NetworkPolicyPeerType);
           setIsDropdownOpen(false);
         }}
         toggle={(toggleRef: Ref<MenuToggleElement>) => (

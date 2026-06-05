@@ -10,7 +10,6 @@ import {
   EmptyState,
   EmptyStateActions,
   EmptyStateFooter,
-  EmptyStateHeader,
 } from '@patternfly/react-core';
 import { RocketIcon } from '@patternfly/react-icons/dist/esm/icons/rocket-icon';
 import { DEFAULT_NAMESPACE } from '@utils/constants';
@@ -41,8 +40,7 @@ const NADListEmpty: FC<NADListEmptyProps> = ({ namespace }) => {
     );
 
   return (
-    <EmptyState>
-      <EmptyStateHeader headingLevel="h4" titleText={t('No NetworkAttachmentDefinition found')} />
+    <EmptyState headingLevel="h4" titleText={t('No NetworkAttachmentDefinition found')}>
       <EmptyStateFooter>
         <Button
           onClick={() =>
@@ -58,10 +56,10 @@ const NADListEmpty: FC<NADListEmptyProps> = ({ namespace }) => {
           <EmptyStateActions>
             <Button
               data-test-id="nad-quickstart"
+              icon={<RocketIcon />}
               onClick={() => navigate('/quickstart?keyword=network+attachment+definition')}
               variant="secondary"
             >
-              <RocketIcon />
               {t('Learn how to use NetworkAttachmentDefinitions')}
             </Button>
           </EmptyStateActions>

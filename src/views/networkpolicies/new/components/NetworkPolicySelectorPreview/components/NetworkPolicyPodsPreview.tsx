@@ -9,8 +9,8 @@ import { ResourceIcon } from '@openshift-console/dynamic-plugin-sdk';
 import {
   Alert,
   AlertVariant,
+  Content,
   Label,
-  Text,
   TreeView,
   TreeViewDataItem,
 } from '@patternfly/react-core';
@@ -98,7 +98,7 @@ const NetworkPolicyPodsPreview: FC<NetworkPolicyPodsPreviewProps> = ({
         title={t("Can't preview pods")}
         variant={AlertVariant.danger}
       >
-        <Text component="p">{error.toString()}</Text>
+        <Content component="p">{error.toString()}</Content>
       </Alert>
     );
   }

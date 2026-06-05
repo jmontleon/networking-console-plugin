@@ -40,11 +40,11 @@ const NetworkPolicyPorts: FC<NetworkPolicyPortsProps> = (props) => {
           {ports.map((port, idx) => {
             const key = `${port}-${idx}`;
             return (
-              <div className="pf-v5-c-input-group" key={key}>
+              <div className="pf-v6-c-input-group" key={key}>
                 <PortsDropdown index={idx} onSingleChange={onSingleChange} port={port} />
                 <input
                   aria-describedby="ports-help"
-                  className="pf-v5-c-form-control"
+                  className="pf-v6-c-form-control"
                   data-test="port-input"
                   id={`${key}-port`}
                   name={`${key}-port`}
@@ -58,12 +58,11 @@ const NetworkPolicyPorts: FC<NetworkPolicyPortsProps> = (props) => {
                   aria-label={t('Remove port')}
                   className="co-create-networkpolicy__remove-port"
                   data-test="remove-port"
+                  icon={<MinusCircleIcon />}
                   onClick={() => onRemove(idx)}
                   type="button"
                   variant="plain"
-                >
-                  <MinusCircleIcon />
-                </Button>
+                />
               </div>
             );
           })}
@@ -71,13 +70,13 @@ const NetworkPolicyPorts: FC<NetworkPolicyPortsProps> = (props) => {
             <Button
               className="pf-m-link--align-left"
               data-test="add-port"
+              icon={<PlusCircleIcon />}
               onClick={() => {
                 onChange([...ports, { key: `port-${uuidv4}`, port: '', protocol: 'TCP' }]);
               }}
               type="button"
               variant="link"
             >
-              <PlusCircleIcon className="co-icon-space-r" />
               {t('Add port')}
             </Button>
           </div>

@@ -14,7 +14,6 @@ import {
   EmptyState,
   EmptyStateActions,
   EmptyStateFooter,
-  EmptyStateHeader,
   Tooltip,
 } from '@patternfly/react-core';
 import { useLastNamespacePath } from '@utils/hooks/useLastNamespacePath';
@@ -68,11 +67,10 @@ const EnableMultiPage: FC = () => {
   );
 
   return (
-    <EmptyState>
-      <EmptyStateHeader
-        headingLevel="h4"
-        titleText={t('{{kind}} disabled', { kind: MultiNetworkPolicyModel.labelPlural })}
-      />
+    <EmptyState
+      headingLevel="h4"
+      titleText={t('{{kind}} disabled', { kind: MultiNetworkPolicyModel.labelPlural })}
+    >
       <EmptyStateFooter>
         <EmptyStateActions>
           {canPatchConfig ? (

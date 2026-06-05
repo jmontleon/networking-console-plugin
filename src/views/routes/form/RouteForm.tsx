@@ -12,7 +12,6 @@ import {
   HelperText,
   HelperTextItem,
   PageSection,
-  PageSectionVariants,
   TextInput,
 } from '@patternfly/react-core';
 import { useNetworkingTranslation } from '@utils/hooks/useNetworkingTranslation';
@@ -64,7 +63,7 @@ const RouteForm: FC<RouteFormProps> = ({ formData, onChange: onFormChange }) => 
   };
 
   return (
-    <PageSection variant={PageSectionVariants.light}>
+    <PageSection variant="default">
       <FormProvider {...methods}>
         <Form onSubmit={handleSubmit(onSubmit)}>
           <FormGroup fieldId={NAME_FIELD_ID} isRequired label={t('Name')}>

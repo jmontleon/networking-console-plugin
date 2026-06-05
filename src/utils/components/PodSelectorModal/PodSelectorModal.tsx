@@ -15,6 +15,9 @@ import {
   Button,
   ButtonVariant,
   Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
   ModalVariant,
 } from '@patternfly/react-core';
 import { useNetworkingTranslation } from '@utils/hooks/useNetworkingTranslation';
@@ -74,7 +77,35 @@ const PodSelectorModal: FC<PodSelectorModalProps> = ({
   return (
     <Modal
       className="ocs-modal networking-modal"
-      footer={
+      id="pod-selector-modal"
+      isOpen
+      onClose={closeModal}
+      position="top"
+      variant={ModalVariant.small}
+    >
+      <ModalHeader title={t('Edit Pod selector')} />
+      <ModalBody>
+        <div className="row co-m-form-row">
+          <div className="col-sm-12">
+            <label className="control-label" htmlFor="tags-input">
+              {t('Pod selector for')}{' '}
+              <ResourceIcon groupVersionKind={getGroupVersionKindForModel(model)} />
+              {resource?.metadata?.name}
+            </label>
+            <SelectorInput
+              autoFocus
+              onChange={(newSelector) => setSelector(newSelector)}
+              tags={selector || []}
+            />
+          </div>
+          {error && (
+            <Alert title={t('Error')} variant={AlertVariant.danger}>
+              {error}
+            </Alert>
+          )}
+        </div>
+      </ModalBody>
+      <ModalFooter>
         <ActionList className="tabmodal-footer">
           <ActionListItem>
             <Button
@@ -92,33 +123,7 @@ const PodSelectorModal: FC<PodSelectorModalProps> = ({
             </Button>
           </ActionListItem>
         </ActionList>
-      }
-      id="pod-selector-modal"
-      isOpen
-      onClose={closeModal}
-      position="top"
-      title={t('Edit Pod selector')}
-      variant={ModalVariant.small}
-    >
-      <div className="row co-m-form-row">
-        <div className="col-sm-12">
-          <label className="control-label" htmlFor="tags-input">
-            {t('Pod selector for')}{' '}
-            <ResourceIcon groupVersionKind={getGroupVersionKindForModel(model)} />
-            {resource?.metadata?.name}
-          </label>
-          <SelectorInput
-            autoFocus
-            onChange={(newSelector) => setSelector(newSelector)}
-            tags={selector || []}
-          />
-        </div>
-        {error && (
-          <Alert title={t('Error')} variant={AlertVariant.danger}>
-            {error}
-          </Alert>
-        )}
-      </div>
+      </ModalFooter>
     </Modal>
   );
 };

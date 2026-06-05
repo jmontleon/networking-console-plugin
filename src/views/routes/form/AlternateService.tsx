@@ -45,8 +45,7 @@ const AlternateService: FC<AlternateServiceProps> = ({ field, filteredServices, 
       render={({ field: { onChange, value } }) => (
         <>
           <div className="co-add-remove-form__link--remove-entry">
-            <Button isInline onClick={() => remove(index)} type="button" variant="link">
-              <MinusCircleIcon className="co-icon-space-r" />
+            <Button isInline onClick={() => remove(index)} type="button" variant="link" icon={<MinusCircleIcon className="co-icon-space-r" />}>
               {t('Remove alternate Service')}
             </Button>
           </div>
