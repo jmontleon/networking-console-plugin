@@ -12,6 +12,7 @@
     "start": "yarn ts-node node_modules/.bin/webpack serve",
     "start-console": "./start-console.sh",
     "i18n": "./i18n-scripts/build-i18n.sh && node ./i18n-scripts/set-english-defaults.js",
+    "postinstall": "node -e \"const fs=require('fs');const p='node_modules/@openshift-console/dynamic-plugin-sdk/package.json';const d=JSON.parse(fs.readFileSync(p));if(d.dependencies&&d.dependencies.react){d.dependencies.react='>=17.0.1';fs.writeFileSync(p,JSON.stringify(d,null,2));}\"",
     "ts-node": "ts-node -O '{\"module\":\"commonjs\"}'",
     "lint": "eslint ./src ./integration-tests ",
     "lint-fix": "eslint ./src ./integration-tests --fix",
@@ -113,7 +114,7 @@
     "victory-zoom-container": "^37.3.6"
   },
   "resolutions": {
-    "@types/react": "17.0.40",
-    "webpack": "^5.68.0"
+    "@types/react": "^18.3.0",
+    "webpack": "5.91.0"
   }
 }

@@ -53,7 +53,7 @@ const ListEmptyState = <T extends K8sResourceCommon>({
         >
           <EmptyStateBody>
             <Trans t={t}>
-              Click <b>Create {{ kind }}</b> to create your first {{ kind }}
+              Click <b>Create {kind}</b> to create your first {kind}
             </Trans>
           </EmptyStateBody>
           <EmptyStateFooter>

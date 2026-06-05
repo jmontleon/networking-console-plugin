@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import React, { FC, ReactNode } from 'react';
 
 import {
   FormHelperText,
@@ -9,6 +9,7 @@ import {
 import { ExclamationCircleIcon } from '@patternfly/react-icons';
 
 type FormGroupHelperTextProps = {
+  children?: ReactNode;
   validated?: ValidatedOptions;
 };
 

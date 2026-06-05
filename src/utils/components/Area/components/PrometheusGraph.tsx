@@ -1,14 +1,14 @@
-import React, { FC, forwardRef, Ref, RefObject } from 'react';
+import React, { forwardRef, ReactNode } from 'react';
 import classNames from 'classnames';
 
 type PrometheusGraphProps = {
+  children?: ReactNode;
   className?: string;
-  ref?: Ref<HTMLDivElement>;
   title?: string;
 };
 
-const PrometheusGraph: FC<PrometheusGraphProps> = forwardRef(
-  ({ children, className, title }, ref: RefObject<HTMLDivElement>) => (
+const PrometheusGraph = forwardRef<HTMLDivElement, PrometheusGraphProps>(
+  ({ children, className, title }, ref) => (
     <div className={classNames('graph-wrapper graph-wrapper__horizontal-bar', className)} ref={ref}>
       {title && <h5 className="graph-title">{title}</h5>}
       {children}

@@ -53,9 +53,7 @@ export const LabelList: FC<LabelListProps> = ({ expand = true, groupVersionKind,
   return (
     <>
       {isEmpty(list) ? (
-        <MutedText content={t('No labels')} key="0">
-          {t('No labels')}
-        </MutedText>
+        <MutedText content={t('No labels')} key="0" />
       ) : (
         <PfLabelGroup
           className="co-label-group"

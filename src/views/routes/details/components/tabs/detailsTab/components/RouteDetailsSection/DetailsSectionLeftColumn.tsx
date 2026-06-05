@@ -18,7 +18,6 @@ import { OwnerReferences } from '@utils/components/OwnerReference/owner-referenc
 import { useNetworkingTranslation } from '@utils/hooks/useNetworkingTranslation';
 import {
   getAnnotations,
-  getCreationTimestamp,
   getLabels,
   getName,
   getNamespace,
@@ -98,7 +97,7 @@ const DetailsSectionLeftColumn: FC<DetailsSectionLeftColumnProps> = ({ route }) 
         </DetailsItem>
         <DetailsItem label={t('Target port')} obj={route} path="spec.port.targetPort" />
         <DetailsItem label={t('Created at')} obj={route} path="metadata.creationTimestamp">
-          <Timestamp timestamp={getCreationTimestamp(route)} />
+          <Timestamp timestamp={route?.metadata?.creationTimestamp} />
         </DetailsItem>
         <DetailsItem label={t('Owner')} obj={route} path="metadata.ownerReferences">
           <OwnerReferences resource={route} />

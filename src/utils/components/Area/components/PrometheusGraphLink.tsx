@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import React, { FC, ReactNode } from 'react';
 import { Link } from 'react-router-dom-v5-compat';
 import * as _ from 'lodash';
 
@@ -7,6 +7,7 @@ import { useIsAdmin } from '@utils/hooks/useIsAdmin';
 
 type PrometheusGraphLinkProps = {
   ariaChartLinkLabel?: string;
+  children?: ReactNode;
   query: string | string[];
 };
 

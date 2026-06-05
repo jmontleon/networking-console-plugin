@@ -1,11 +1,11 @@
-import React, { FC, PropsWithChildren, Ref, useState } from 'react';
+import React, { FC, PropsWithChildren, ReactNode, Ref, useState } from 'react';
 
 import { Dropdown, DropdownList, MenuToggle, MenuToggleElement } from '@patternfly/react-core';
 
 type SelectProps = PropsWithChildren<{
   id?: string;
   selected: any;
-  toggleContent: Element | React.JSX.Element | string;
+  toggleContent: ReactNode;
 }>;
 
 const Select: FC<SelectProps> = ({ children, id, selected, toggleContent }) => {

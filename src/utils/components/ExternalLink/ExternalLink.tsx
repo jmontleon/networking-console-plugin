@@ -3,6 +3,7 @@ import React, { FC, ReactNode } from 'react';
 import { ExternalLinkAltIcon } from '@patternfly/react-icons';
 
 type ExternalLinkProps = {
+  children?: ReactNode;
   className?: string;
   dataTestID?: string;
   href: string;

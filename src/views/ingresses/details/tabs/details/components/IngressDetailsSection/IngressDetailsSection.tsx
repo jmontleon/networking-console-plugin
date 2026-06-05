@@ -14,7 +14,6 @@ import { LabelList } from '@utils/components/DetailsItem/LabelList';
 import { OwnerReferences } from '@utils/components/OwnerReference/owner-references';
 import { useNetworkingTranslation } from '@utils/hooks/useNetworkingTranslation';
 import {
-  getCreationTimestamp,
   getLabels,
   getName,
   getNamespace,
@@ -72,7 +71,7 @@ const IngressDetailsSection: FC<IngressDetailsSectionProps> = ({ ingress }) => {
         <TLSCert ingress={ingress} />
       </DetailsItem>
       <DetailsItem label={t('Created at')} obj={ingress} path="metadata.creationTimestamp">
-        <Timestamp timestamp={getCreationTimestamp(ingress)} />
+        <Timestamp timestamp={ingress?.metadata?.creationTimestamp} />
       </DetailsItem>
       <DetailsItem label={t('Owner')} obj={ingress} path="metadata.ownerReferences">
         <OwnerReferences resource={ingress} />

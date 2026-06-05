@@ -1,4 +1,4 @@
-import React, { FC, MouseEvent, ReactNode, SFC } from 'react';
+import React, { FC, MouseEvent, ReactNode } from 'react';
 import classnames from 'classnames';
 import * as _ from 'lodash-es';
 
@@ -40,7 +40,7 @@ export const PropertyPath: FC<{
   );
 };
 
-const EditButton: SFC<EditButtonProps> = (props) => {
+const EditButton: FC<EditButtonProps> = (props) => {
   return (
     <Button
       data-test={
@@ -138,6 +138,7 @@ export const DetailsItem: FC<DetailsItemProps> = ({
 
 export type DetailsItemProps = {
   canEdit?: boolean;
+  children?: ReactNode;
   defaultValue?: ReactNode;
   description?: string;
   editAsGroup?: boolean;
@@ -151,6 +152,7 @@ export type DetailsItemProps = {
 };
 
 type EditButtonProps = {
+  children?: ReactNode;
   onClick: (e: MouseEvent<HTMLButtonElement>) => void;
   testId?: string;
 };

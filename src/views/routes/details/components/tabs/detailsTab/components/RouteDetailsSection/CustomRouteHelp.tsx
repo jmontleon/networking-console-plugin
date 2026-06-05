@@ -21,8 +21,8 @@ const CustomRouteHelp: FC<CustomRouteHelpProps> = ({ host, routerCanonicalHostna
             <Trans ns="plugin__networking-console-plugin" t={t}>
               To use a custom route, you must update your DNS provider by creating a canonical name
               (CNAME) record. Your CNAME record should point to your custom domain{' '}
-              <strong>{{ host }}</strong>, to the OpenShift canonical router hostname,{' '}
-              <strong>{{ routerCanonicalHostname }}</strong>, as the alias.
+              <strong>{host}</strong>, to the OpenShift canonical router hostname,{' '}
+              <strong>{routerCanonicalHostname}</strong>, as the alias.
             </Trans>
           </p>
         </div>

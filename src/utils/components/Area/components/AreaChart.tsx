@@ -144,7 +144,7 @@ const AreaChart: FC<AreaChartProps> = ({
         />
       );
     }
-    return <ChartVoronoiContainer activateData={false} labels={getLabel} voronoiDimension="x" />;
+    return <ChartVoronoiContainer activateData={false} labels={(props) => getLabel(props)} voronoiDimension="x" />;
   }, [formatDate, getLabel, mainDataName, multiLine, processedData, showAllTooltip]);
 
   return (
